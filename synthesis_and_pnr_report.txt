@@ -1,0 +1,54 @@
+
+================ SYNTHESIS & PNR SUMMARY ================
+Time Period (Clock)       : 1.0 ns (1000 ps)
+Number of Ports           : 83 bits (9 logical ports)
+SRAM Macros               : 4 x sky130_sram_1kbyte_1rw1r_32x256_8
+Enabled Corners (9)       : 
+-----------------------------------------------------------------
+Metric                     | Run 1 (2x2 Grid) | Run 2 (L-Shape) 
+-----------------------------------------------------------------
+Total Standard Cells       | 1292             | 1292            
+  - Flip-Flops             | 357              | 357             
+  - Combinational Cells    | 935              | 935             
+Core Utilization           | N/A              | N/A             
+Setup WNS (ns)             | N/A              | N/A             
+Setup TNS (ns)             | N/A              | N/A             
+Hold WNS (ns)              | N/A              | N/A             
+Hold TNS (ns)              | N/A              | N/A             
+
+================ WORST SETUP PATHS (RUN 1 vs RUN 2) ================
+
+--- run1_1ns ---
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _595_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  0.200000    0.200000 ^ input external delay
+     1    0.005736    0.052148    0.032899    0.232899 ^ rst_n (in)
+                                                         rst_n (net)
+                      0.052151    0.000000    0.232899 ^ input12/A (sky130_fd_sc_hd__buf_6)
+     7    0.061127    0.202994    0.278121    0.511020 ^ input12/X (sky130_fd_sc_hd__buf_6)
+                                                         net12 (net)
+
+
+--- run2_1ns_Lshape ---
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _572_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  0.200000    0.200000 ^ input external delay
+     1    0.003129    0.034427    0.018455    0.218455 ^ rst_n (in)
+                                                         rst_n (net)
+                      0.034427    0.000000    0.218455 ^ input12/A (sky130_fd_sc_hd__clkbuf_4)
+     3    0.042848    0.216387    0.355134    0.573589 ^ input12/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net12 
